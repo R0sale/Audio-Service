@@ -6,6 +6,8 @@ using Microsoft.EntityFrameworkCore;
 using Azure.Storage.Blobs;
 using Infrastructure.Storage;
 using Infrastructure.Seeding;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
 
 namespace AudioService.Api.Extensions
 {
@@ -33,6 +35,21 @@ namespace AudioService.Api.Extensions
                 .Bind(config.GetSection("Storage"));
 
             services.AddSingleton(x => new BlobServiceClient(config.GetConnectionString("AzuriteConnectionString")));
+
+            return services;
+        }
+
+        public static IServiceCollection ConfigureAuthentication(this IServiceCollection services, IConfiguration config)
+        {
+            services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+                .AddJwtBearer(options =>
+                {
+                    options.Audience = config["Keycloak:Audience"];
+                    options.Authority = config["Keycloak:Authority"];
+
+                    options.RequireHttpsMetadata = false;
+                });
+            services.AddAuthorization();
 
             return services;
         }
