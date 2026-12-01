@@ -1,6 +1,7 @@
 import { AudioLines, House, Library, Search, type LucideIcon } from 'lucide-react'
 import { usePlayerStore } from '@/entities/player'
 import type { Playlist } from '@/entities/playlist';
+import { NavLink } from 'react-router';
 
 type NavItem = { label: string; icon: LucideIcon; active?: boolean }
 
@@ -30,14 +31,14 @@ export function Sidebar({ className = '', playlists }: SidebarProps) {
           <ul className="space-y-1">
             {navItems.map(({ label, icon: Icon, active }) => (
               <li key={label}>
-                <a
-                  href="#"
+                <NavLink
+                  to="/"
                   aria-current={active ? 'page' : undefined}
                   className={`flex items-center gap-4 rounded-md px-2 py-2 font-semibold transition hover:text-white ${active ? 'text-white' : 'text-muted'}`}
                 >
                   <Icon className="size-5" />
                   {label}
-                </a>
+                </NavLink>
               </li>
             ))}
           </ul>
