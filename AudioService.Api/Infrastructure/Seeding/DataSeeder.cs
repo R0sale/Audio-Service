@@ -1,4 +1,5 @@
 ﻿using Application.Contracts;
+using Application.DTOs;
 using Domain.Enums;
 using Domain.Models;
 using Infrastucture.Persistence;
@@ -16,12 +17,14 @@ namespace Infrastructure.Seeding
         private readonly IMediaStorage _mediaStorage;
         private readonly AudioDbContext _context;
         private readonly HttpClient _client;
+        private readonly IKeycloakProvider _keycloakProvider;
 
-        public DataSeeder(IMediaStorage mediaStorage, AudioDbContext context, HttpClient client)
+        public DataSeeder(IMediaStorage mediaStorage, AudioDbContext context, HttpClient client, IKeycloakProvider keycloakProvider)
         {
             _context = context;
             _mediaStorage = mediaStorage;
             _client = client;
+            _keycloakProvider = keycloakProvider;
         }
 
         private sealed record SeedTrack(string Title, string Artist, string? Album, int DurationInSeconds, int SoundHelixNumber, string CoverUrl);
@@ -35,11 +38,26 @@ namespace Infrastructure.Seeding
             new("Afterglow",     "Midnight Atlas", "City Lights",      353, 5, "https://picsum.photos/seed/afterglow/512/512"),
         ];
 
+        private CreateUserDto testUser = new CreateUserDto
+            {
+                Username = "testuser",
+                Email = "example@gmail.com",
+                Credentials = new Credential[]
+                {
+                    new Credential
+                    {
+                        Value = "password"
+                    }
+                }
+            };
+
         public async Task SeedAsync(CancellationToken ct)
         {
             await _context.Database.MigrateAsync(ct);
 
             await _mediaStorage.EnsureContainersAsync(ct);
+
+            var userId = await CreateTestUserAsync(testUser, ct);
 
             if (await _context.Tracks.AnyAsync(ct))
                 return;
@@ -69,13 +87,14 @@ namespace Infrastructure.Seeding
 
             var playlistCoverBlobName = $"{Guid.NewGuid()}.jpg";
             await UploadFromUrlAsync(MediaKind.Cover, playlistCoverBlobName, PlaylistCoverUrl, "image/jpeg", ct);
-
+            
             var playlist = new Playlist
             {
                 Id= Guid.NewGuid(),
                 CoverBlobName = playlistCoverBlobName,
                 Description = "Synths for empty roads",
                 Title = "Late Night Drive",
+                UserId = userId,
                 Tracks = tracks.Select((track, index) => new PlaylistTrack { Order = index, Track = track }).ToList()
             };
 
@@ -95,6 +114,17 @@ namespace Infrastructure.Seeding
 
             await using var stream = await response.Content.ReadAsStreamAsync(ct);
             await _mediaStorage.UploadAsync(kind, blobName, contentType, stream, ct);
+        }
+
+        private async Task<string> CreateTestUserAsync(CreateUserDto createUserDto, CancellationToken ct)
+        {
+            var userId = await _keycloakProvider.GetUserIdByUsernameAsync(createUserDto.Username, ct);
+            if (userId != null)
+            {
+                return userId;
+            }
+
+            return await _keycloakProvider.CreateNewUserAsync(createUserDto, ct);
         }
     }
 }
