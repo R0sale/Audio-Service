@@ -45,5 +45,16 @@ namespace Infrastructure.Repositories
 
             return playlists;
         }
+
+        public async Task<IEnumerable<Playlist>> GetPlaylistsByUserIdAsync(string userId, CancellationToken ct)
+        {
+            var playlists = await _context.Playlists.AsNoTracking()
+                .Include(x => x.Tracks)
+                .ThenInclude(x => x.Track)
+                .Where(x => x.UserId == userId)
+                .ToListAsync(ct);
+
+            return playlists;
+        }
     }
 }

@@ -1,4 +1,7 @@
+export { PlaylistListItem } from './ui/PlaylistListItem'
 export type { Playlist } from './model/types'
-export {fetchFeaturedPlaylists} from './api/fetchFeaturedPlaylists'
+export { playlistSchema } from './model/types'
+export { fetchFeaturedPlaylists } from './api/fetchFeaturedPlaylists'
+export { fetchUsersPlaylist } from './api/fetchUsersPlaylist'
 export { PlaylistCard } from './ui/PlaylistCard'
 export { fetchPlaylist } from './api/fetchPlaylist'

@@ -1,5 +1,7 @@
 ﻿using Application.Contracts;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace AudioService.Api.Controllers
 {
@@ -37,6 +39,20 @@ namespace AudioService.Api.Controllers
         public async Task<IActionResult> GetFeaturedPlaylists(CancellationToken ct, [FromQuery] int take)
         {
             var result = await _playlistsService.GetFeaturedPlaylistsAsync(take, ct);
+
+            return Ok(result);
+        }
+
+        [HttpGet("user")]
+        [Authorize]
+        public async Task<IActionResult> GetPlaylistsByUserId(CancellationToken ct)
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            if (userId == null)
+                return Unauthorized();
+                
+            var result = await _playlistsService.GetPlaylistsByUserIdAsync(userId, ct);
 
             return Ok(result);
         }

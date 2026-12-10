@@ -7,7 +7,7 @@ using Azure.Storage.Blobs;
 using Infrastructure.Storage;
 using Infrastructure.Seeding;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
-using Microsoft.IdentityModel.Tokens;
+using Infrastructure.Providers;
 
 namespace AudioService.Api.Extensions
 {
@@ -23,6 +23,9 @@ namespace AudioService.Api.Extensions
 
             services.AddHttpClient();
             services.AddScoped<DataSeeder>();
+            services.AddScoped<IKeycloakProvider, KeycloakProvider>();
+            services.AddOptions<KeycloakProviderOptions>()
+                .Bind(config.GetSection("KeycloakOptions"));
 
             services.AddDbContext<AudioDbContext>(options => options.UseNpgsql(config.GetConnectionString("PostgresConnectionString")).UseSnakeCaseNamingConvention());
 

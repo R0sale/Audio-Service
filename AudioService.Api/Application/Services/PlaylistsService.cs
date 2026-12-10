@@ -46,5 +46,12 @@ namespace Application.Services
 
             return result.ToPlaylistsDto(_storage);
         }
+
+        public async Task<IEnumerable<PlaylistDto>> GetPlaylistsByUserIdAsync(string userId, CancellationToken ct)
+        {
+            var playlists = await _repository.GetPlaylistsByUserIdAsync(userId, ct);
+
+            return playlists.ToPlaylistsDto(_storage);
+        }
     }
 }
