@@ -80,7 +80,7 @@ public class KeycloakProvider : IKeycloakProvider
 
     private async Task<string> GetAdminTokenAsync(CancellationToken ct = default)
     {
-        var tokenRequest = new HttpRequestMessage(HttpMethod.Post, $"http://localhost:8082/realms/master/protocol/openid-connect/token")
+        var tokenRequest = new HttpRequestMessage(HttpMethod.Post, _options.Value.TokenEndpointUrl)
         {
             Content = new FormUrlEncodedContent(new[]
             {

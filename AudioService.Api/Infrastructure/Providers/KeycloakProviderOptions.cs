@@ -7,4 +7,5 @@ public sealed class KeycloakProviderOptions
     public string AdminUsername { get; set; }
     public string AdminPassword { get; set; }
     public string TestUserUsername { get; set; }
+    public string TokenEndpointUrl { get; set; }
 }
