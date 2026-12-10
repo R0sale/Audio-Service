@@ -1,7 +1,7 @@
 import { createBrowserRouter } from "react-router";
 import { homeLoader, HomePage } from "@/pages/home";
 import { ErrorPage } from "@/pages/error";
-import { MainLayout } from "../layouts/MainLayout.tsx";
+import { MainLayout } from "@/app/layouts";
 import { PlaylistPage, playlistLoader } from "@/pages/playlist";
 
 export const router = createBrowserRouter([
