@@ -1,0 +1,1 @@
+export type LocalUploadingState = { kind: 'idle' } | { kind: 'loading' } | { kind: 'ready' } | { kind: 'error'; message: string }

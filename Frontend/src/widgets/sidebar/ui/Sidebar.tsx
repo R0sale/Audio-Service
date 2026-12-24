@@ -1,4 +1,4 @@
-import { AudioLines, CircleAlert, House, Library, RotateCw, Search, type LucideIcon } from 'lucide-react'
+import { AudioLines, CircleAlert, House, Library, RotateCw, Search, TrainTrack, type LucideIcon } from 'lucide-react'
 import { AuthButton } from '@/features/auth-button'
 import { usePlayerStore } from '@/entities/player'
 import { fetchUsersPlaylist, PlaylistListItem, type Playlist } from '@/entities/playlist';
@@ -6,12 +6,13 @@ import { NavLink } from 'react-router';
 import { useAuth } from 'react-oidc-context';
 import { useEffect, useState } from 'react';
 
-type NavItem = { label: string; icon: LucideIcon; active?: boolean }
+type NavItem = { label: string; visible: boolean; path: string; icon: LucideIcon; active?: boolean }
 
 const navItems: NavItem[] = [
-  { label: 'Home', icon: House, active: true },
-  { label: 'Search', icon: Search },
-  { label: 'Your Library', icon: Library },
+  { label: 'Home', visible: true, path: '/', icon: House, active: true },
+  { label: 'Search', visible: true, path: '/', icon: Search },
+  { label: 'Your Library', visible: true, path: '/', icon: Library },
+  { label: 'Upload Track', visible: true, path: '/tracks', icon: TrainTrack}
 ]
 
 type SidebarProps = {
@@ -67,10 +68,10 @@ export function Sidebar({ className = '' }: SidebarProps) {
         </div>
         <nav aria-label="Main">
           <ul className="space-y-1">
-            {navItems.map(({ label, icon: Icon, active }) => (
+            {navItems.map(({ label, icon: Icon, active, path }) => (
               <li key={label}>
                 <NavLink
-                  to="/"
+                  to={path}
                   aria-current={active ? 'page' : undefined}
                   className={`flex items-center gap-4 rounded-md px-2 py-2 font-semibold transition hover:text-white ${active ? 'text-white' : 'text-muted'}`}
                 >

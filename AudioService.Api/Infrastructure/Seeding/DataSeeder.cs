@@ -81,7 +81,9 @@ namespace Infrastructure.Seeding
                     Artist = seed.Artist,
                     DurationInSeconds = seed.DurationInSeconds,
                     AudioBlobName = audioBlobName,
-                    CoverBlobName = coverBlobName
+                    CoverBlobName = coverBlobName,
+                    CreatedByUserId = userId,
+                    Status = TrackStatus.Ready
                 });
             }
 

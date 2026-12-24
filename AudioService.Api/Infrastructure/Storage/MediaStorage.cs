@@ -78,5 +78,18 @@ namespace Infrastructure.Storage
                     throw new ArgumentOutOfRangeException($"The media king: {kind} is not supported by our application");
             }
         }
+
+        public string CreateWriteToken(MediaKind kind, string blobName)
+        {
+            switch (kind)
+            {
+                case MediaKind.Audio:
+                    return _audioContainerClient.GetBlobClient(blobName).GenerateSasUri(Azure.Storage.Sas.BlobSasPermissions.Write, DateTimeOffset.UtcNow.AddMinutes(_options.Value.UrlExpireInMinutes)).ToString();
+                case MediaKind.Cover:
+                    return _coverContainerClient.GetBlobClient(blobName).GenerateSasUri(Azure.Storage.Sas.BlobSasPermissions.Write, DateTimeOffset.UtcNow.AddMinutes(_options.Value.UrlExpireInMinutes)).ToString();
+                default:
+                    throw new ArgumentOutOfRangeException($"The media king: {kind} is not supported by our application");
+            }
+        }
     }
 }
