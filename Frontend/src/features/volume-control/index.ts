@@ -1,1 +1,1 @@
-export { VolumeControl } from './ui/VolumeControl'
+export { VolumeControl } from './ui'

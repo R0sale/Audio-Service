@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/AudioService.Api (1)/">
+    <Project Path="AudioService.Api/Application/Application.csproj" />
+    <Project Path="AudioService.Api/AudioService.Api/AudioService.Api.csproj" />
+    <Project Path="AudioService.Api/Domain/Domain.csproj" />
+    <Project Path="AudioService.Api/Infrastructure/Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/PaymentGateway (1)/">
+    <Project Path="PaymentGateway/Application/Application.csproj" />
+    <Project Path="PaymentGateway/Domain/Domain.csproj" />
+    <Project Path="PaymentGateway/Infrastructure/Infrastructure.csproj" />
+    <Project Path="PaymentGateway/PaymentGateway/PaymentGateway.csproj" />
+  </Folder>
+</Solution>

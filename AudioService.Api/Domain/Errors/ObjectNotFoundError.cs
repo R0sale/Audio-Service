@@ -7,7 +7,7 @@ namespace Domain.Errors
 {
     public class ObjectNotFoundError : Error
     {
-        public ObjectNotFoundError(string errorMessage, HttpStatusCode statusCode) : base(errorMessage, statusCode)
+        public ObjectNotFoundError(string errorMessage) : base(errorMessage, HttpStatusCode.NotFound)
         { }
     }
 }

@@ -3,6 +3,7 @@ import { homeLoader, HomePage } from "@/pages/home";
 import { ErrorPage } from "@/pages/error";
 import { MainLayout } from "@/app/layouts";
 import { PlaylistPage, playlistLoader } from "@/pages/playlist";
+import { UploadTracksPage } from "@/pages/track";
 
 export const router = createBrowserRouter([
     {
@@ -20,6 +21,11 @@ export const router = createBrowserRouter([
                 path: "/playlist/:id",
                 element: <PlaylistPage />,
                 loader: playlistLoader,
+                errorElement: <ErrorPage />
+            },
+            {
+                path: "/tracks",
+                element: <UploadTracksPage />,
                 errorElement: <ErrorPage />
             }
         ]

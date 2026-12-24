@@ -106,9 +106,18 @@ namespace Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("cover_blob_name");
 
+                    b.Property<string>("CreatedByUserId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("created_by_user_id");
+
                     b.Property<int>("DurationInSeconds")
                         .HasColumnType("integer")
                         .HasColumnName("duration_in_seconds");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("integer")
+                        .HasColumnName("status");
 
                     b.Property<string>("Title")
                         .IsRequired()

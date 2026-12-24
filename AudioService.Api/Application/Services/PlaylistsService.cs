@@ -33,7 +33,7 @@ namespace Application.Services
             var playlist = await _repository.GetPlaylistByIdAsync(playlistId, ct);
 
             if (playlist == null)
-                return Result<PlaylistDto>.Failure(new ObjectNotFoundError($"Couldn't find playlist with playlistId {playlistId}", HttpStatusCode.NotFound));
+                return Result<PlaylistDto>.Failure(new ObjectNotFoundError($"Couldn't find playlist with playlistId {playlistId}"));
 
             var result = playlist.ToPlaylistDto(_storage);
 
